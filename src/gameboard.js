@@ -3,7 +3,7 @@ import { Ship } from "./ship.js";
 export class Gameboard {
   board = Array.from({ length: 10 }, () => Array(10).fill(null));
 
-  placeShip(length, orientation, x, y) {
+  placeShip(length, orientation, [x, y]) {
     if (x < 0 || x > 9 || y < 0 || y > 9) {
       throw new RangeError("ship placement is out of bounds");
     }

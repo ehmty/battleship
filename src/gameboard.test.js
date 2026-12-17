@@ -4,7 +4,7 @@ import { Ship } from "./ship.js";
 test("places ship horizontally at the given coordinates", () => {
   const gameboard = new Gameboard();
 
-  gameboard.placeShip(3, "horizontal", 2, 4);
+  gameboard.placeShip(3, "horizontal", [2, 4]);
 
   const ship = gameboard.board[4][2];
 
@@ -17,7 +17,7 @@ test("places ship horizontally at the given coordinates", () => {
 test("places ship vertically at the given coordinates", () => {
   const gameboard = new Gameboard();
 
-  gameboard.placeShip(3, "vertical", 2, 4);
+  gameboard.placeShip(3, "vertical", [2, 4]);
 
   const ship = gameboard.board[4][2];
 
@@ -30,34 +30,34 @@ test("prevents placement outside the board", () => {
   const gameboard = new Gameboard();
 
   expect(() => {
-    gameboard.placeShip(3, "vertical", 5, 8);
+    gameboard.placeShip(3, "vertical", [5, 8]);
   }).toThrow(RangeError);
 
   expect(() => {
-    gameboard.placeShip(3, "horizontal", 8, 5);
+    gameboard.placeShip(3, "horizontal", [8, 5]);
   }).toThrow("ship placement is out of bounds");
 
   expect(() => {
-    gameboard.placeShip(3, "horizontal", -1, 5);
+    gameboard.placeShip(3, "horizontal", [-1, 5]);
   }).toThrow("ship placement is out of bounds");
 
   expect(() => {
-    gameboard.placeShip(3, "horizontal", 5, 10);
+    gameboard.placeShip(3, "horizontal", [5, 10]);
   }).toThrow("ship placement is out of bounds");
 });
 
 test("prevents overlapping ships", () => {
   const gameboard = new Gameboard();
 
-  gameboard.placeShip(4, "vertical", 2, 1);
+  gameboard.placeShip(4, "vertical", [2, 1]);
   expect(() => {
-    gameboard.placeShip(3, "horizontal", 1, 2);
+    gameboard.placeShip(3, "horizontal", [1, 2]);
   }).toThrow("ship overlaps another ship");
 
-  gameboard.placeShip(3, "horizontal", 3, 2);
+  gameboard.placeShip(3, "horizontal", [3, 2]);
 
   expect(() => {
-    gameboard.placeShip(4, "vertical", 3, 0);
+    gameboard.placeShip(4, "vertical", [3, 0]);
   }).toThrow("ship overlaps another ship");
 });
 
@@ -65,14 +65,14 @@ test("prevents invalid orientation", () => {
   const gameboard = new Gameboard();
 
   expect(() => {
-    gameboard.placeShip(3, "diagonal", 1, 2);
+    gameboard.placeShip(3, "diagonal", [1, 2]);
   }).toThrow("invalid orientation");
 });
 
 test("leaves other cells empty", () => {
   const gameboard = new Gameboard();
 
-  gameboard.placeShip(3, "horizontal", 2, 4);
+  gameboard.placeShip(3, "horizontal", [2, 4]);
 
   const emptyCells = gameboard.board.flat().filter((cell) => cell === null);
 
