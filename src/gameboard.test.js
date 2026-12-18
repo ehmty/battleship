@@ -71,3 +71,63 @@ test("leaves other cells empty", () => {
 
   expect(emptyCells).toHaveLength(97);
 });
+
+test("determines whether or not the attack hit a ship", () => {
+  gameboard.placeShip(3, "horizontal", [2, 4]);
+
+  expect(gameboard.receiveAttack([2, 4])).toBe(true);
+  expect(gameboard.receiveAttack([0, 0])).toBe(false);
+});
+
+test("registers a hit on the correct ship", () => {
+  gameboard.placeShip(3, "horizontal", [2, 4]);
+  gameboard.receiveAttack([2, 4]);
+
+  expect(gameboard.board[4][2].hits).toBe(1);
+});
+
+test("prevents repeated hits on the same coordinate", () => {
+  gameboard.placeShip(3, "horizontal", [2, 4]);
+  gameboard.receiveAttack([2, 4]);
+
+  expect(() => {
+    gameboard.receiveAttack([2, 4]);
+  }).toThrow("coordinate has already been attacked");
+
+  expect(gameboard.board[4][2].hits).toBe(1);
+
+  expect(gameboard.successfulShots).toHaveLength(1);
+});
+
+test("prevents attacking outside the board", () => {
+  expect(() => {
+    gameboard.receiveAttack([5, 10]);
+  }).toThrow(RangeError);
+
+  expect(() => {
+    gameboard.receiveAttack([10, 2]);
+  }).toThrow("attack is out of bounds");
+
+  expect(() => {
+    gameboard.receiveAttack([-1, 5]);
+  }).toThrow("attack is out of bounds");
+});
+
+test("records successful or missed shots", () => {
+  gameboard.placeShip(3, "horizontal", [2, 4]);
+  gameboard.receiveAttack([2, 4]);
+  gameboard.receiveAttack([0, 0]);
+
+  expect(gameboard.successfulShots).toEqual([[2, 4]]);
+  expect(gameboard.missedShots).toEqual([[0, 0]]);
+});
+
+test("prevents repeated missed shots", () => {
+  gameboard.receiveAttack([0, 0]);
+
+  expect(() => {
+    gameboard.receiveAttack([0, 0]);
+  }).toThrow("coordinate has already been attacked");
+
+  expect(gameboard.missedShots).toHaveLength(1);
+});

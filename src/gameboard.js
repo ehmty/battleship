@@ -40,4 +40,32 @@ export class Gameboard {
       }
     }
   }
+
+  receiveAttack([x, y]) {
+    if (x < 0 || x > 9 || y < 0 || y > 9) {
+      throw new RangeError("attack is out of bounds");
+    }
+
+    const ship = this.board[y][x];
+    const coordinate = [x, y];
+    const alreadyHit = this.successfulShots.some(
+      ([shotX, shotY]) => shotX === x && shotY === y,
+    );
+    const alreadyMissed = this.missedShots.some(
+      ([shotX, shotY]) => shotX === x && shotY === y,
+    );
+
+    if (alreadyHit || alreadyMissed) {
+      throw new Error("coordinate has already been attacked");
+    }
+
+    if (ship !== null) {
+      ship.hit();
+      this.successfulShots.push(coordinate);
+      return true;
+    }
+
+    this.missedShots.push(coordinate);
+    return false;
+  }
 }
