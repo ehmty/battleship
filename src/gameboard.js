@@ -2,6 +2,7 @@ import { Ship } from "./ship.js";
 
 export class Gameboard {
   board = Array.from({ length: 10 }, () => Array(10).fill(null));
+  ships = [];
   missedShots = [];
   successfulShots = [];
 
@@ -31,6 +32,7 @@ export class Gameboard {
     }
 
     const ship = new Ship(length);
+    this.ships.push(ship);
 
     for (let i = 0; i < length; i++) {
       if (isHorizontal) {
