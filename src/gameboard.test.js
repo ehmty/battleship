@@ -131,3 +131,25 @@ test("prevents repeated missed shots", () => {
 
   expect(gameboard.missedShots).toHaveLength(1);
 });
+
+test("returns true all ships are sunk", () => {
+  gameboard.placeShip(2, "vertical", [6, 2]);
+  gameboard.placeShip(2, "horizontal", [0, 0]);
+
+  gameboard.receiveAttack([6, 2]);
+  gameboard.receiveAttack([6, 3]);
+  gameboard.receiveAttack([0, 0]);
+  gameboard.receiveAttack([1, 0]);
+
+  expect(gameboard.areAllShipsSunk()).toBe(true);
+});
+
+test("returns false when not all ships are sunk", () => {
+  gameboard.placeShip(2, "vertical", [6, 2]);
+  gameboard.placeShip(2, "horizontal", [0, 0]);
+
+  gameboard.receiveAttack([6, 2]);
+  gameboard.receiveAttack([6, 3]);
+
+  expect(gameboard.areAllShipsSunk()).toBe(false);
+});

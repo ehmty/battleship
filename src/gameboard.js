@@ -70,4 +70,8 @@ export class Gameboard {
     this.missedShots.push(coordinate);
     return false;
   }
+
+  areAllShipsSunk() {
+    return this.ships.length > 0 && this.ships.every((ship) => ship.isSunk());
+  }
 }
