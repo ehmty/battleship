@@ -1,3 +1,86 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("./fonts/JetBrainsMono-Regular.woff2") format("woff2"),
+    url("./fonts/JetBrainsMono-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-color: #212226;
+  --text-color: #f5f3ef;
+  --grid-color: #73757a;
+  --ship-color: #3878b8;
+  --hit-color: #ff887f;
+  --accent-color: #ffda65;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    background-color: antiquewhite;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 2rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "JetBrains Mono", monospace;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--grid-color);
+}
+
+.new-game {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main {
+  padding-block: 4rem;
+}
+
+.gameboards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.turn {
+  color: var(--accent-color);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  aspect-ratio: 1;
+  margin-top: 2rem;
+}
+
+.message {
+  margin-top: 2rem;
 }
