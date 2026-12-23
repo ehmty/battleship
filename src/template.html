@@ -1,11 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battleship</title>
+  </head>
+  <body>
+    <header>
+      <h1>battleship</h1>
+      <button class="new-game">new game</button>
+    </header>
+
+    <main>
+      <div class="gameboards">
+        <section class="player">
+          <h2>You</h2>
+          <div class="board"></div>
+        </section>
+
+        <section class="computer">
+          <div class="board-header">
+            <h2>computer</h2>
+            <span class="turn">>Your turn</span>
+          </div>
+          <div class="board"></div>
+        </section>
+      </div>
+
+      <p class="message"></p>
+    </main>
+  </body>
 </html>
