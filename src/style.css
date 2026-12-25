@@ -81,6 +81,19 @@ main {
   margin-top: 2rem;
 }
 
+.cell {
+  border: 1px solid var(--grid-color);
+}
+
+.cell:hover {
+  border: 3px solid var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.ship {
+  background-color: var(--ship-color);
+}
+
 .message {
   margin-top: 2rem;
 }
