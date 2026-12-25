@@ -12,6 +12,20 @@ export function renderBoard(gameboard, container, hideShips = false) {
         cell.classList.add("ship");
       }
 
+      if (
+        gameboard.successfulShots.some(
+          ([shotX, shotY]) => shotX === x && shotY === y,
+        )
+      ) {
+        cell.classList.add("hit");
+      } else if (
+        gameboard.missedShots.some(
+          ([shotX, shotY]) => shotX === x && shotY === y,
+        )
+      ) {
+        cell.classList.add("miss");
+      }
+
       container.append(cell);
     });
   });
