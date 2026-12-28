@@ -30,3 +30,16 @@ export function renderBoard(gameboard, container, hideShips = false) {
     });
   });
 }
+
+export function onCellClick(container, callback) {
+  container.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("cell")) return;
+
+    const coordinates = [
+      Number(e.target.dataset.x),
+      Number(e.target.dataset.y),
+    ];
+
+    callback(coordinates);
+  });
+}
