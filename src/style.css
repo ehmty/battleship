@@ -94,6 +94,14 @@ main {
   background-color: var(--ship-color);
 }
 
+.hit {
+  background-color: var(--hit-color);
+}
+
+.miss {
+  background-color: var(--grid-color);
+}
+
 .message {
   margin-top: 2rem;
 }
