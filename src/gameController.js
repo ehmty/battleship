@@ -5,22 +5,41 @@ let player;
 let computer;
 let gameOver;
 
+function placeShipsRandomly(gameboard) {
+  const shipLengths = [5, 4, 3, 3, 2];
+  const orientations = ["horizontal", "vertical"];
+
+  for (const shipLength of shipLengths) {
+    while (true) {
+      const orientation = orientations[Math.floor(Math.random() * 2)];
+      const coordinates = [
+        Math.floor(Math.random() * 10),
+        Math.floor(Math.random() * 10),
+      ];
+
+      try {
+        gameboard.placeShip(shipLength, orientation, coordinates);
+        break;
+      } catch (error) {
+        if (
+          error.message === "ship overlaps another ship" ||
+          error.message === "ship placement is out of bounds"
+        ) {
+          continue;
+        }
+        throw error;
+      }
+    }
+  }
+}
+
 export function startGame() {
   player = new Player("real");
   computer = new Player("computer");
   gameOver = false;
 
-  player.gameboard.placeShip(5, "horizontal", [0, 1]);
-  player.gameboard.placeShip(4, "vertical", [7, 2]);
-  player.gameboard.placeShip(3, "horizontal", [1, 6]);
-  player.gameboard.placeShip(3, "vertical", [5, 4]);
-  player.gameboard.placeShip(2, "horizontal", [8, 9]);
-
-  computer.gameboard.placeShip(5, "vertical", [1, 3]);
-  computer.gameboard.placeShip(4, "horizontal", [4, 1]);
-  computer.gameboard.placeShip(3, "vertical", [8, 5]);
-  computer.gameboard.placeShip(3, "horizontal", [3, 8]);
-  computer.gameboard.placeShip(2, "horizontal", [4, 4]);
+  placeShipsRandomly(player.gameboard);
+  placeShipsRandomly(computer.gameboard);
 
   return {
     playerBoard: player.gameboard,
