@@ -76,10 +76,6 @@ main {
   align-items: center;
 }
 
-.turn {
-  color: var(--accent-color);
-}
-
 .board-wrapper {
   display: grid;
   grid-template-columns: 2rem 1fr;
