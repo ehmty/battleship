@@ -43,3 +43,8 @@ export function onCellClick(container, callback) {
     callback(coordinates);
   });
 }
+
+export function updateMessage(message) {
+  const para = document.querySelector(".message");
+  para.textContent = message;
+}
