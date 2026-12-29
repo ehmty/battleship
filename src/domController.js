@@ -91,3 +91,19 @@ export function renderCoordinates() {
     }
   });
 }
+
+function formatCoordinates([x, y]) {
+  return `${String.fromCharCode(65 + x)}${y + 1}`;
+}
+
+export function updateRoundMessage(playerShot, computerShot) {
+  const playerResult = playerShot.hit ? "hit" : "missed at";
+  const computerResult = computerShot.hit ? "hit" : "missed at";
+
+  const playerCoords = formatCoordinates(playerShot.coordinates);
+  const computerCoords = formatCoordinates(computerShot.coordinates);
+
+  updateMessage(
+    `You ${playerResult} ${playerCoords}. Computer ${computerResult} ${computerCoords}.`,
+  );
+}

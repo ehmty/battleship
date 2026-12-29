@@ -1,4 +1,8 @@
-import { setRandomizeDisabled, updateMessage } from "./domController.js";
+import {
+  setRandomizeDisabled,
+  updateMessage,
+  updateRoundMessage,
+} from "./domController.js";
 import { Player } from "./player.js";
 import { Gameboard } from "./gameboard.js";
 
@@ -57,8 +61,8 @@ function computerAttack() {
     ];
 
     try {
-      player.gameboard.receiveAttack(randomCoordinates);
-      return;
+      const hit = player.gameboard.receiveAttack(randomCoordinates);
+      return { coordinates: randomCoordinates, hit };
     } catch (error) {
       if (error.message === "coordinate has already been attacked") {
         continue;
@@ -71,8 +75,11 @@ function computerAttack() {
 export function playRound(coordinates) {
   if (gameOver) return;
 
+  let playerShot;
+
   try {
-    computer.gameboard.receiveAttack(coordinates);
+    const hit = computer.gameboard.receiveAttack(coordinates);
+    playerShot = { coordinates, hit };
   } catch (error) {
     if (error.message === "coordinate has already been attacked") {
       updateMessage("Already attacked!");
@@ -90,7 +97,9 @@ export function playRound(coordinates) {
     return;
   }
 
-  computerAttack();
+  const computerShot = computerAttack();
+
+  updateRoundMessage(playerShot, computerShot);
 
   if (player.gameboard.areAllShipsSunk()) {
     updateMessage("Computer won!");
