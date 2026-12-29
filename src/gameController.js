@@ -28,6 +28,25 @@ export function startGame() {
   };
 }
 
+function computerAttack() {
+  while (true) {
+    const randomCoordinates = [
+      Math.floor(Math.random() * 10),
+      Math.floor(Math.random() * 10),
+    ];
+
+    try {
+      player.gameboard.receiveAttack(randomCoordinates);
+      return;
+    } catch (error) {
+      if (error.message === "coordinate has already been attacked") {
+        continue;
+      }
+      throw error;
+    }
+  }
+}
+
 export function playRound(coordinates) {
   if (gameOver) return;
 
@@ -46,5 +65,12 @@ export function playRound(coordinates) {
     updateMessage("You won!");
     gameOver = true;
     return;
+  }
+
+  computerAttack();
+  
+  if (player.gameboard.areAllShipsSunk()) {
+    updateMessage("Computer won!");
+    gameOver = true;
   }
 }
