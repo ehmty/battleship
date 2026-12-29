@@ -14,7 +14,9 @@ function renderBoard(gameboard, container, hideShips = false) {
       cell.dataset.x = x;
       cell.dataset.y = y;
 
-      if (ship && !hideShips) {
+      if (ship && ship.isSunk()) {
+        cell.classList.add("sunk");
+      } else if (ship && !hideShips) {
         cell.classList.add("ship");
       }
 
