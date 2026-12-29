@@ -115,9 +115,10 @@ main {
   border: 1px solid var(--grid-color);
 }
 
-.cell:hover {
-  border: 3px solid var(--accent-color);
-  border-color: var(--accent-color);
+.computer .cell:not(.hit, .miss):hover {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+  cursor: pointer;
 }
 
 .ship {
