@@ -1,4 +1,4 @@
-# Battleship
+# Project: Battleship
 
 A browser-based Battleship game built with vanilla JavaScript.
 
