@@ -1,8 +1,8 @@
 @font-face {
   font-family: "JetBrains Mono";
   src:
-    url("./fonts/JetBrainsMono-Regular.woff2") format("woff2"),
-    url("./fonts/JetBrainsMono-Regular.woff") format("woff");
+    url("./assets/fonts/JetBrainsMono-Regular.woff2") format("woff2"),
+    url("./assets/fonts/JetBrainsMono-Regular.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -13,7 +13,6 @@
   --text-color: #f5f3ef;
   --grid-color: #73757a;
   --ship-color: #3878b8;
-  --hit-color: #ff887f;
   --accent-color: #ffda65;
 }
 
@@ -125,12 +124,20 @@ main {
   background-color: var(--ship-color);
 }
 
+.hit,
+.miss {
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .hit {
-  background-color: var(--hit-color);
+  background-image: url("./assets/icons/hit.svg");
+  background-size: 80%;
 }
 
 .miss {
-  background-color: var(--grid-color);
+  background-image: url("./assets/icons/miss.svg");
+  background-size: 80%;
 }
 
 .message {
