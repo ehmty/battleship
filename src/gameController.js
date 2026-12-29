@@ -10,6 +10,7 @@ import { Gameboard } from "./gameboard.js";
 let player;
 let computer;
 let gameOver;
+let targetQueue = [];
 
 function placeShipsRandomly(gameboard) {
   const shipLengths = [5, 4, 3, 3, 2];
@@ -45,6 +46,7 @@ export function startGame() {
   gameOver = false;
   setRandomizeDisabled(false);
   setGameOver(false);
+  targetQueue = [];
 
   placeShipsRandomly(player.gameboard);
   placeShipsRandomly(computer.gameboard);
@@ -55,16 +57,32 @@ export function startGame() {
   };
 }
 
+function getAdjacentCoordinates([x, y]) {
+  const coordinates = [
+    [x - 1, y],
+    [x + 1, y],
+    [x, y - 1],
+    [x, y + 1],
+  ];
+
+  return coordinates.filter(([x, y]) => x >= 0 && x < 10 && y >= 0 && y < 10);
+}
+
 function computerAttack() {
   while (true) {
-    const randomCoordinates = [
-      Math.floor(Math.random() * 10),
-      Math.floor(Math.random() * 10),
-    ];
+    const coordinates = targetQueue.length
+      ? targetQueue.shift()
+      : [Math.floor(Math.random() * 10), Math.floor(Math.random() * 10)];
 
     try {
-      const hit = player.gameboard.receiveAttack(randomCoordinates);
-      return { coordinates: randomCoordinates, hit };
+      const hit = player.gameboard.receiveAttack(coordinates);
+
+      if (hit) {
+        const adjacentCoordinates = getAdjacentCoordinates(coordinates);
+        targetQueue.push(...adjacentCoordinates);
+      }
+
+      return { coordinates: coordinates, hit };
     } catch (error) {
       if (error.message === "coordinate has already been attacked") {
         continue;
