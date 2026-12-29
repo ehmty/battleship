@@ -70,3 +70,24 @@ export function onRandomize(callback) {
 export function setRandomizeDisabled(disabled) {
   randomizeButton.disabled = disabled;
 }
+
+export function renderCoordinates() {
+  const columnLabels = document.querySelectorAll(".column-labels");
+  const rowLabels = document.querySelectorAll(".row-labels");
+
+  columnLabels.forEach((container) => {
+    for (let i = 0; i < 10; i++) {
+      const label = document.createElement("span");
+      label.textContent = String.fromCharCode(65 + i);
+      container.append(label);
+    }
+  });
+
+  rowLabels.forEach((container) => {
+    for (let i = 0; i < 10; i++) {
+      const label = document.createElement("span");
+      label.textContent = i + 1;
+      container.append(label);
+    }
+  });
+}

@@ -6,10 +6,12 @@ import {
   renderBoards,
   onNewGame,
   onRandomize,
+  renderCoordinates,
 } from "./domController.js";
 
 let { playerBoard, computerBoard } = startGame();
 
+renderCoordinates();
 renderBoards(playerBoard, computerBoard);
 
 onCellClick((coordinates) => {
