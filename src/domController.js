@@ -1,4 +1,9 @@
-export function renderBoard(gameboard, container, hideShips = false) {
+const playerContainer = document.querySelector(".player .board");
+const computerContainer = document.querySelector(".computer .board");
+const newGameButton = document.querySelector(".new-game");
+const message = document.querySelector(".message");
+
+function renderBoard(gameboard, container, hideShips = false) {
   container.replaceChildren();
 
   gameboard.board.forEach((row, y) => {
@@ -31,8 +36,13 @@ export function renderBoard(gameboard, container, hideShips = false) {
   });
 }
 
-export function onCellClick(container, callback) {
-  container.addEventListener("click", (e) => {
+export function renderBoards(playerBoard, computerBoard) {
+  renderBoard(playerBoard, playerContainer);
+  renderBoard(computerBoard, computerContainer, true);
+}
+
+export function onCellClick(callback) {
+  computerContainer.addEventListener("click", (e) => {
     if (!e.target.classList.contains("cell")) return;
 
     const coordinates = [
@@ -44,7 +54,10 @@ export function onCellClick(container, callback) {
   });
 }
 
-export function updateMessage(message) {
-  const para = document.querySelector(".message");
-  para.textContent = message;
+export function onNewGame(callback) {
+  newGameButton.addEventListener("click", callback);
+}
+
+export function updateMessage(text) {
+  message.textContent = text;
 }
