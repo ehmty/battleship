@@ -48,9 +48,16 @@ header {
   border-bottom: 1px solid var(--grid-color);
 }
 
-.new-game {
+.new-game,
+.randomize {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: none;
 }
 
 main {

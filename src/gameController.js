@@ -1,5 +1,6 @@
-import { updateMessage } from "./domController.js";
+import { setRandomizeDisabled, updateMessage } from "./domController.js";
 import { Player } from "./player.js";
+import { Gameboard } from "./gameboard.js";
 
 let player;
 let computer;
@@ -37,6 +38,7 @@ export function startGame() {
   player = new Player("real");
   computer = new Player("computer");
   gameOver = false;
+  setRandomizeDisabled(false);
 
   placeShipsRandomly(player.gameboard);
   placeShipsRandomly(computer.gameboard);
@@ -80,6 +82,8 @@ export function playRound(coordinates) {
     throw error;
   }
 
+  setRandomizeDisabled(true);
+
   if (computer.gameboard.areAllShipsSunk()) {
     updateMessage("You won!");
     gameOver = true;
@@ -92,4 +96,17 @@ export function playRound(coordinates) {
     updateMessage("Computer won!");
     gameOver = true;
   }
+}
+
+export function randomizeShips() {
+  const { successfulShots, missedShots } = computer.gameboard;
+
+  if (successfulShots.length || missedShots.length) {
+    return player.gameboard;
+  }
+
+  player.gameboard = new Gameboard();
+  placeShipsRandomly(player.gameboard);
+
+  return player.gameboard;
 }

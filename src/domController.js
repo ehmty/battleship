@@ -1,6 +1,7 @@
 const playerContainer = document.querySelector(".player .board");
 const computerContainer = document.querySelector(".computer .board");
 const newGameButton = document.querySelector(".new-game");
+const randomizeButton = document.querySelector(".randomize");
 const message = document.querySelector(".message");
 
 function renderBoard(gameboard, container, hideShips = false) {
@@ -60,4 +61,12 @@ export function onNewGame(callback) {
 
 export function updateMessage(text) {
   message.textContent = text;
+}
+
+export function onRandomize(callback) {
+  randomizeButton.addEventListener("click", callback);
+}
+
+export function setRandomizeDisabled(disabled) {
+  randomizeButton.disabled = disabled;
 }

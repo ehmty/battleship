@@ -1,10 +1,11 @@
 import "./style.css";
-import { playRound, startGame } from "./gameController.js";
+import { playRound, startGame, randomizeShips } from "./gameController.js";
 import {
   onCellClick,
   updateMessage,
   renderBoards,
   onNewGame,
+  onRandomize,
 } from "./domController.js";
 
 let { playerBoard, computerBoard } = startGame();
@@ -22,4 +23,9 @@ onNewGame(() => {
   renderBoards(playerBoard, computerBoard);
 
   updateMessage("");
+});
+
+onRandomize(() => {
+  playerBoard = randomizeShips();
+  renderBoards(playerBoard, computerBoard);
 });
