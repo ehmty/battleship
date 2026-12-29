@@ -1,4 +1,5 @@
 import {
+  setGameOver,
   setRandomizeDisabled,
   updateMessage,
   updateRoundMessage,
@@ -43,6 +44,7 @@ export function startGame() {
   computer = new Player("computer");
   gameOver = false;
   setRandomizeDisabled(false);
+  setGameOver(false);
 
   placeShipsRandomly(player.gameboard);
   placeShipsRandomly(computer.gameboard);
@@ -94,6 +96,7 @@ export function playRound(coordinates) {
   if (computer.gameboard.areAllShipsSunk()) {
     updateMessage("You won!");
     gameOver = true;
+    setGameOver(true);
     return;
   }
 
@@ -104,6 +107,7 @@ export function playRound(coordinates) {
   if (player.gameboard.areAllShipsSunk()) {
     updateMessage("Computer won!");
     gameOver = true;
+    setGameOver(true);
   }
 }
 

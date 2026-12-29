@@ -109,3 +109,7 @@ export function updateRoundMessage(playerShot, computerShot) {
     `You ${playerResult} ${playerCoords}. Computer ${computerResult} ${computerCoords}.`,
   );
 }
+
+export function setGameOver(gameOver) {
+  computerContainer.classList.toggle("game-over", gameOver);
+}
