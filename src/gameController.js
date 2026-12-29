@@ -68,7 +68,7 @@ export function playRound(coordinates) {
   }
 
   computerAttack();
-  
+
   if (player.gameboard.areAllShipsSunk()) {
     updateMessage("Computer won!");
     gameOver = true;
